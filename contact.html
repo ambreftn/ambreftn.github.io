@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/webp" href="./assets/img/favicon.webp?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;500;600&family=Pinyon+Script&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Contact | Ambre Fontani</title>
+</head>
+
+<body>
+  <div class="curseur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12 16 13 13 16 12 23 11 16 8 13 1 12 8 11 11 8 12 1Z"/></svg></div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html"><img src="assets/img/logo.webp" alt="">Ambre Fontani</a>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a class="cv" href="assets/cv.pdf" target="_blank" rel="noopener">Mon CV</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="contact-page">
+    <section>
+      <div class="wrap">
+        <div class="rev">
+          <h2>Parlons-en</h2>
+          <p>Un projet, une question, une proposition de stage ? Écris-moi, je réponds dès que possible.</p>
+          <p style="margin-top:1rem"><a href="mailto:ambre.fontani@hotmail.com">ambre.fontani@hotmail.com</a></p>
+          <!-- À MODIFIER : tu peux changer la photo en remplaçant le fichier assets/img/halftone.webp (garde le même nom) -->
+          <img class="portrait" src="assets/img/halftone.webp" alt="Portrait d’Ambre Fontani en trame de points" width="1000" height="1250"
+            loading="lazy">
+        </div>
+        <div class="rev">
+          <!-- IMPORTANT : le formulaire utilise le service gratuit FormSubmit, qui envoie les messages sur ta boîte mail.
+         Il faut l'ACTIVER une seule fois : mets le site en ligne, envoie un premier message test depuis le site en ligne,
+         puis ouvre le mail "Activate Form" reçu sur ta boîte Hotmail (regarde aussi les indésirables) et clique sur le lien.
+         Ça ne marche pas en ouvrant le fichier directement sur ton ordinateur : il faut passer par le site en ligne. -->
+          <form id="form-contact" action="https://formsubmit.co/ambre.fontani@hotmail.com" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name">
+            <label for="email">Adresse e-mail</label><input id="email" type="email" name="email" required
+              autocomplete="email">
+            <label for="sujet">Sujet</label><input id="sujet" name="sujet">
+            <label for="message">Message</label><textarea id="message" name="message" required></textarea>
+            <button class="btn" type="submit">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="popup" class="popup">
+    <div class="contenu">
+      <h3 id="popup-titre"></h3>
+      <p id="popup-texte"></p>
+      <button class="btn fermer-popup" type="button">OK</button>
+    </div>
+  </dialog>
+  <footer>
+    <div class="wrap">
+      <div><img src="assets/img/logo.webp" alt="Logo Ambre Fontani">
+        <p>Ambre Fontani<br>Étudiante en BUT MMI, Saint-Dié-des-Vosges</p>
+      </div>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="assets/cv.pdf" target="_blank" rel="noopener">Mon CV</a></li>
+      </ul>
+      <ul>
+        <li><a href="mailto:ambre.fontani@hotmail.com">ambre.fontani@hotmail.com</a></li>
+        <!-- À VÉRIFIER : ton pseudo Instagram exact -->
+        <li><a href="https://www.instagram.com/am.bre_ftnn" target="_blank" rel="noopener">Instagram : am.bre_ftnn</a>
+        </li>
+        <!-- Ajoute ici d autres liens si tu veux (Behance, LinkedIn...) -->
+      </ul>
+      <p class="copy"><span>© 2026 Ambre Fontani</span><span>✦ Portfolio 2026 ✦</span><span>Graphisme et
+          communication</span></p>
+    </div>
+  </footer>
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>

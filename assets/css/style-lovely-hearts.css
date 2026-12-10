@@ -1,0 +1,1217 @@
+/* =========================================================
+   LOVELY HEARTS — FEUILLE DE STYLE
+   Palette et ambiance inspirées des éléments fournis
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Pinyon+Script&display=swap');
+
+:root {
+    --papier: #EFEFC9;
+    --encre: #2F1B1A;
+    --bordeaux: #640017;
+    --olive: #5A5E27;
+    --rose: #CC9595;
+
+    --serif: 'Bodoni Moda', Georgia, serif;
+    --label: 'Oswald', sans-serif;
+    --texte: 'DM Sans', sans-serif;
+    --script: 'Pinyon Script', cursive;
+
+    --largeur: 1120px;
+}
+
+/* BASE */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--papier);
+    color: var(--encre);
+    font: 16px/1.7 var(--texte);
+    overflow-x: hidden;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: .055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: .98;
+    letter-spacing: -.025em;
+}
+
+::selection {
+    background: var(--rose);
+    color: var(--bordeaux);
+}
+
+:focus-visible {
+    outline: 3px solid var(--rose);
+    outline-offset: 4px;
+}
+
+/* NAVIGATION */
+
+header {
+    min-height: 76px;
+    padding: 0 max(4%, calc((100% - var(--largeur)) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background: var(--papier);
+    border-bottom: 2px solid var(--bordeaux);
+    position: relative;
+    z-index: 5;
+}
+
+header .logo {
+    color: var(--bordeaux);
+    font: italic 500 1.65rem var(--serif);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+header nav a {
+    color: var(--encre);
+    font: 500 .9rem var(--label);
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .35rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+header nav a:hover {
+    color: var(--bordeaux);
+    border-color: var(--bordeaux);
+}
+
+/* INTRODUCTION / HERO */
+
+.hero {
+    min-height: 590px;
+    padding: 3.5rem max(4%, calc((100% - var(--largeur)) / 2)) 4.5rem;
+    background: var(--bordeaux);
+    color: var(--papier);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "♡";
+    position: absolute;
+    right: 5%;
+    top: 3%;
+    color: var(--rose);
+    opacity: .16;
+    font: 22rem/1 var(--serif);
+    pointer-events: none;
+}
+
+/* Variante : étoile à la place du cœur (page Forêts en danger) */
+.hero--etoile::before {
+    content: "✦";
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 4.5rem;
+    color: var(--rose);
+    font: 500 .85rem var(--label);
+    letter-spacing: .12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, color .2s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.back-link:hover {
+    color: var(--papier);
+    border-color: var(--papier);
+}
+
+.category {
+    color: var(--rose);
+    font: 500 .82rem var(--label);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: clamp(4.5rem, 12vw, 10rem);
+    font-style: italic;
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-description {
+    max-width: 520px;
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: rgba(239, 239, 201, .88);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-image {
+    width: min(760px, 72%);
+    margin: 4rem auto -8rem;
+    align-self: flex-end;
+    position: relative;
+    z-index: 1;
+    border: 10px solid var(--papier);
+    box-shadow: 18px 18px 0 var(--olive);
+    transform: rotate(1.2deg);
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+}
+
+/* INFORMATIONS DU PROJET */
+
+.project-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 10rem max(4%, calc((100% - var(--largeur)) / 2)) 3.5rem;
+    border-bottom: 2px solid var(--bordeaux);
+}
+
+.info-item {
+    padding: .5rem 1.2rem;
+    border-left: 2px solid var(--rose);
+}
+
+.info-item span {
+    display: block;
+    margin-bottom: .45rem;
+    color: var(--bordeaux);
+    font: 500 .8rem var(--label);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.info-item p {
+    font-size: .98rem;
+}
+
+/* CONTENU DU PROJET */
+
+.project-content {
+    width: min(var(--largeur), 90%);
+    margin: 0 auto;
+    padding: 5rem 0 6rem;
+}
+
+.project-intro,
+.project-step {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 6rem);
+    padding: 3.5rem 0 5rem;
+}
+
+.project-intro {
+    border-bottom: 1px solid rgba(100, 0, 23, .35);
+    margin-bottom: 2rem;
+}
+
+.project-number {
+    display: inline-block;
+    margin-bottom: 1.3rem;
+    color: var(--olive);
+    font: 500 .82rem var(--label);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.project-text h2,
+.step-heading h2 {
+    color: var(--bordeaux);
+    font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+    font-style: italic;
+    margin-bottom: 1.4rem;
+}
+
+.project-text p,
+.step-heading p {
+    max-width: 490px;
+    color: var(--encre);
+    font-size: 1rem;
+}
+
+.project-image,
+.step-image {
+    position: relative;
+    background: var(--rose);
+    padding: .65rem;
+    box-shadow: 12px 12px 0 var(--olive);
+}
+
+.project-image img,
+.step-image img {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: cover;
+}
+
+/* ALTERNANCE DES ÉTAPES */
+
+.project-step {
+    grid-template-columns: .9fr 1.1fr;
+    padding: 4rem 0 5rem;
+    border-bottom: 1px solid rgba(100, 0, 23, .3);
+}
+
+.project-step:nth-of-type(even) {
+    grid-template-columns: 1.1fr .9fr;
+}
+
+.project-step:nth-of-type(even) .step-heading {
+    order: 2;
+}
+
+.project-step:nth-of-type(even) .step-image {
+    order: 1;
+}
+
+.step-heading {
+    max-width: 500px;
+}
+
+.step-heading h2 {
+    font-size: clamp(2.6rem, 4.8vw, 4.5rem);
+}
+
+.step-image {
+    background: var(--papier);
+    border: 1px solid rgba(100, 0, 23, .2);
+    box-shadow: 12px 12px 0 var(--rose);
+}
+
+/* FIN DU PROJET (même style que le bloc « Parlons-en » du site) */
+
+.project-end {
+    padding: 0;
+    text-align: center;
+    color: var(--papier);
+    background: var(--bordeaux);
+}
+
+.project-end .fin-contenu {
+    padding: 4.5rem 5% 5rem;
+}
+
+.project-end .script {
+    display: block;
+    margin-bottom: .4rem;
+}
+
+.project-end h2 {
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+.fin-boutons {
+    display: flex;
+    justify-content: center;
+    gap: .8rem;
+    flex-wrap: wrap;
+}
+
+.back-button {
+    display: inline-block;
+    padding: .85rem 1.5rem;
+    color: var(--bordeaux);
+    background: var(--papier);
+    border: 2px solid var(--papier);
+    font: 500 .9rem var(--label);
+    letter-spacing: .12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background .2s ease, color .2s ease;
+}
+
+.back-button:hover,
+.back-button.vide {
+    color: var(--papier);
+    background: transparent;
+}
+
+.back-button.vide:hover {
+    color: var(--bordeaux);
+    background: var(--papier);
+}
+
+/* PIED DE PAGE : le style vient maintenant de style.css (même footer que les autres pages) */
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    header {
+        min-height: 70px;
+    }
+
+    header nav {
+        gap: 1rem;
+    }
+
+    header nav a {
+        font-size: .78rem;
+        letter-spacing: .08em;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 2.5rem;
+    }
+
+    .back-link {
+        margin-bottom: 3.5rem;
+    }
+
+    .hero-image {
+        width: 90%;
+        margin-top: 3rem;
+        margin-bottom: -2rem;
+    }
+
+    .project-info {
+        padding-top: 5rem;
+        gap: 1.2rem;
+    }
+
+    .project-intro,
+    .project-step,
+    .project-step:nth-of-type(even) {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 3rem 0 4rem;
+    }
+
+    .project-step:nth-of-type(even) .step-heading,
+    .project-step:nth-of-type(even) .step-image {
+        order: initial;
+    }
+
+    .project-image,
+    .step-image {
+        width: 92%;
+    }
+
+    .project-intro .project-image {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 540px) {
+    body {
+        font-size: 15px;
+    }
+
+    header {
+        padding: 1rem 5%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .8rem;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: .5rem;
+    }
+
+    header nav a {
+        font-size: .72rem;
+    }
+
+    .hero {
+        padding: 2rem 6% 3rem;
+    }
+
+    .hero::before {
+        top: 12%;
+        right: -8%;
+        font-size: 13rem;
+    }
+
+    .back-link {
+        margin-bottom: 3rem;
+    }
+
+    .category {
+        font-size: .7rem;
+        letter-spacing: .12em;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.7rem, 17vw, 5.5rem);
+    }
+
+    .hero-description {
+        font-size: .95rem;
+    }
+
+    .hero-image {
+        width: 100%;
+        border-width: 6px;
+        box-shadow: 9px 9px 0 var(--olive);
+    }
+
+    .project-info {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+        padding: 4rem 7%;
+    }
+
+    .info-item {
+        padding: .3rem 1rem;
+    }
+
+    .project-content {
+        width: 86%;
+        padding: 3rem 0 4rem;
+    }
+
+    .project-intro,
+    .project-step,
+    .project-step:nth-of-type(even) {
+        gap: 1.8rem;
+        padding: 2.5rem 0 3.5rem;
+    }
+
+    .project-text h2,
+    .step-heading h2 {
+        font-size: clamp(2.6rem, 12vw, 3.8rem);
+    }
+
+    .project-number {
+        font-size: .72rem;
+    }
+
+    .project-image,
+    .step-image {
+        width: 96%;
+        padding: .4rem;
+        box-shadow: 7px 7px 0 var(--rose);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================================
+   GALERIES D'IMAGES — LOVELY HEARTS
+   ========================================================= */
+
+/* Organisation générale des étapes */
+.project-step {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4rem);
+}
+
+/* Galerie des images */
+.step-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: center;
+    width: 100%;
+}
+
+/* Cadres des images */
+.step-gallery .step-image {
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem;
+    margin: 0;
+    background: var(--papier);
+    border: 1px solid rgba(100, 0, 23, .2);
+    box-shadow: 8px 8px 0 var(--rose);
+}
+
+/* Images */
+.step-gallery .step-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
+
+/* Une galerie de 3 images */
+.step-gallery:has(.step-image:nth-child(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Tablettes */
+@media (max-width: 800px) {
+    .project-step,
+    .project-step:nth-of-type(even) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .project-step .step-heading {
+        order: 0;
+    }
+
+    .project-step .step-gallery {
+        order: 1;
+    }
+
+    .step-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+/* Téléphones */
+@media (max-width: 540px) {
+    .step-gallery {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .step-gallery .step-image {
+        width: 100%;
+        padding: 0.4rem;
+        box-shadow: 6px 6px 0 var(--rose);
+    }
+}
+
+
+/* =========================================================
+   IMAGE DU PROJET + APERÇU EN GRAND (clic sur une image)
+   ========================================================= */
+
+
+.step-image img,
+.project-image img {
+    cursor: zoom-in;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 3%;
+    background: rgba(47, 27, 26, .94);
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox figure {
+    max-width: min(1100px, 80vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .8rem;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    background: var(--papier);
+    border: 6px solid var(--papier);
+}
+
+.lightbox figcaption {
+    color: var(--papier);
+    font: 500 .8rem var(--label);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.lightbox button {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    background: var(--papier);
+    color: var(--bordeaux);
+    border: 2px solid var(--papier);
+    font: 500 1.3rem var(--label);
+    transition: background .2s, color .2s;
+}
+
+.lightbox button:hover {
+    background: transparent;
+    color: var(--papier);
+}
+
+.lightbox .lb-fermer {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+}
+
+@media (max-width: 700px) {
+    .lightbox {
+        flex-wrap: wrap;
+        align-content: center;
+    }
+
+    .lightbox figure {
+        max-width: 94vw;
+        order: -1;
+        width: 100%;
+    }
+
+    .lightbox .lb-prec,
+    .lightbox .lb-suiv {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* =========================================================
+   MISE EN PAGE DES ÉTAPES (version 3)
+   - le texte est À CÔTÉ des images et reste visible quand on descend
+   - les images défilent une à une, décalées, et s'inclinent au survol
+   - le côté change à chaque étape (texte à gauche, puis à droite...)
+   ========================================================= */
+
+.project-content .project-step,
+.project-content .project-step:nth-of-type(even) {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+    padding: 4.5rem 0 6rem;
+}
+
+.project-content .project-step:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+}
+
+.project-content .project-step .step-heading,
+.project-content .project-step:nth-of-type(even) .step-heading {
+    order: 0;
+    max-width: none;
+    display: block;
+    margin: 0;
+    position: sticky;
+    top: 7rem;
+}
+
+.project-content .project-step:nth-of-type(even) .step-heading {
+    order: 2;
+}
+
+.project-content .project-step:nth-of-type(even) .step-gallery {
+    order: 1;
+}
+
+.step-heading .project-number {
+    display: inline-block;
+    margin-bottom: 1.3rem;
+}
+
+.step-heading h2 {
+    margin-bottom: 1.4rem;
+}
+
+.step-heading p {
+    max-width: 440px;
+}
+
+.step-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.step-gallery .step-image {
+    flex: none;
+    width: fit-content;
+    max-width: 94%;
+    display: block;
+    aspect-ratio: auto;
+    position: relative;
+    padding: .55rem;
+    background: var(--papier);
+    border: 1px solid rgba(100, 0, 23, .2);
+    box-shadow: 9px 9px 0 var(--rose);
+    transition: box-shadow .3s ease, opacity .7s ease, transform .7s ease;
+}
+
+.step-gallery .step-image:nth-child(even) {
+    align-self: flex-end;
+    max-width: 86%;
+    box-shadow: 9px 9px 0 var(--olive);
+}
+
+.step-gallery .step-image:hover {
+    box-shadow: 14px 14px 0 var(--bordeaux);
+}
+
+.step-gallery .step-image img,
+.project-image img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    /* une image en hauteur ne dépasse jamais 78 % de la hauteur de l'écran */
+    max-height: 78vh;
+    object-fit: initial;
+    transition: transform .25s ease;
+    will-change: transform;
+}
+
+.project-image {
+    aspect-ratio: auto;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    justify-self: center;
+    padding: .55rem;
+    background: var(--papier);
+    border: 1px solid rgba(100, 0, 23, .2);
+    box-shadow: 12px 12px 0 var(--rose);
+}
+
+/* sur écran tactile : petite pastille « Agrandir » */
+@media (hover: none) {
+    .step-image::after,
+    .project-image::after {
+        content: "✦ Agrandir";
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        padding: .3rem .75rem;
+        background: var(--bordeaux);
+        color: var(--papier);
+        font: 500 .72rem var(--label);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        pointer-events: none;
+    }
+
+    .project-image {
+        position: relative;
+    }
+}
+
+@media (max-width: 800px) {
+    .project-content .project-step,
+    .project-content .project-step:nth-of-type(even) {
+        display: block;
+        padding: 3rem 0 4rem;
+    }
+
+    .project-content .project-step .step-heading,
+    .project-content .project-step:nth-of-type(even) .step-heading {
+        position: static;
+        margin-bottom: 2rem;
+    }
+
+    .step-gallery {
+        gap: 2rem;
+    }
+
+    .step-gallery .step-image,
+    .step-gallery .step-image:nth-child(even) {
+        width: auto;
+        max-width: 100%;
+        align-self: flex-start;
+    }
+}
+
+
+/* Liens (teaser, Instagram) sous le texte d'une étape */
+.step-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-top: 1.6rem;
+}
+
+.step-links a {
+    padding: .55rem 1.2rem;
+    color: var(--bordeaux);
+    border: 2px solid var(--bordeaux);
+    font: 500 .85rem var(--label);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+.step-links a:hover {
+    background: var(--bordeaux);
+    color: var(--papier);
+}
+
+
+/* =========================================================
+   TÉLÉPHONES : pages projet jusqu'à 320 px de large
+   (placé à la fin : ces règles passent avant celles du dessus)
+   ========================================================= */
+
+@media (max-width: 540px) {
+
+  /* l'en-tête reprend la mise en page de style.css (logo + bouton ☰ sur une ligne) :
+     avant, il se mettait en colonne avec une double marge */
+  header {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .hero {
+    padding: 1.6rem 6% 2.6rem;
+  }
+
+  .hero::before {
+    font-size: 10rem;
+  }
+
+  .back-link {
+    margin-bottom: 2.4rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 14.5vw, 5rem);
+  }
+
+  .hero-description {
+    font-size: .95rem;
+    margin-top: 1.1rem;
+  }
+
+  .project-info {
+    padding: 3rem 6% 2.6rem;
+  }
+
+  .project-content {
+    width: 88%;
+    padding: 2rem 0 3rem;
+  }
+
+  .project-content .project-step,
+  .project-content .project-step:nth-of-type(even) {
+    padding: 2.4rem 0 3rem;
+  }
+
+  .project-text h2,
+  .step-heading h2 {
+    font-size: clamp(2.3rem, 11vw, 3.4rem);
+    overflow-wrap: break-word;
+  }
+
+  /* images : toute la largeur disponible, ombre plus discrète */
+  .project-image,
+  .step-gallery .step-image,
+  .step-gallery .step-image:nth-child(even) {
+    width: 100%;
+    max-width: calc(100% - 8px);
+    padding: .4rem;
+    box-shadow: 6px 6px 0 var(--rose);
+  }
+
+  .step-gallery .step-image:nth-child(even) {
+    box-shadow: 6px 6px 0 var(--olive);
+  }
+
+  .step-gallery .step-image:hover {
+    box-shadow: 6px 6px 0 var(--bordeaux);
+  }
+
+  .step-gallery .step-image img,
+  .project-image img {
+    margin: 0 auto;
+  }
+
+  .step-gallery {
+    gap: 1.6rem;
+  }
+
+  /* liens « Voir l'interview » / « Instagram » : faciles à toucher */
+  .step-links a {
+    padding: .7rem 1rem;
+  }
+
+  /* pastille « Agrandir » plus petite */
+  .step-image::after,
+  .project-image::after {
+    right: .7rem;
+    bottom: .7rem;
+    font-size: .66rem;
+  }
+
+  /* fin de page */
+  .project-end .fin-contenu {
+    padding: 3.2rem 6% 3.6rem;
+  }
+
+  .project-end h2 {
+    font-size: clamp(2.3rem, 11.5vw, 3.2rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .fin-boutons {
+    flex-direction: column;
+  }
+
+  .back-button {
+    text-align: center;
+    padding: .85rem 1rem;
+  }
+
+  /* aperçu en grand : le bouton fermer ne recouvre plus l'image */
+  .lightbox {
+    padding: 4rem 3% 1.5rem;
+  }
+
+  .lightbox .lb-fermer {
+    top: .8rem;
+    right: .8rem;
+  }
+
+  .lightbox img {
+    max-height: 70vh;
+    border-width: 4px;
+  }
+
+  .lightbox figcaption {
+    font-size: .7rem;
+    letter-spacing: .08em;
+  }
+}
+
+
+/* =========================================================
+   TABLETTES : pages projet (541 px → 1100 px)
+   ========================================================= */
+
+@media (min-width: 541px) and (max-width: 1100px) {
+
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero h1 {
+    font-size: clamp(4.6rem, 12.5vw, 8rem);
+  }
+
+  .hero::before {
+    font-size: clamp(12rem, 30vw, 18rem);
+  }
+
+  .project-info {
+    padding: 4rem 6% 3rem;
+    gap: 1.4rem;
+  }
+
+  .project-content {
+    width: 88%;
+  }
+
+  .project-text h2,
+  .step-heading h2 {
+    font-size: clamp(2.8rem, 6.2vw, 4.4rem);
+    overflow-wrap: break-word;
+  }
+
+  /* en dessous de 1000 px : le texte passe AU-DESSUS des images, qui prennent plus de place */
+  .project-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.4rem;
+  }
+
+  .project-image {
+    justify-self: start;
+    max-width: calc(100% - 14px);
+  }
+
+  .step-heading p,
+  .project-text p {
+    max-width: 560px;
+  }
+}
+
+@media (min-width: 541px) and (max-width: 1000px) {
+
+  .project-content .project-step,
+  .project-content .project-step:nth-of-type(even) {
+    display: block;
+    padding: 3rem 0 4rem;
+  }
+
+  .project-content .project-step .step-heading,
+  .project-content .project-step:nth-of-type(even) .step-heading {
+    position: static;
+    margin-bottom: 2.2rem;
+    max-width: 560px;
+  }
+
+  /* images en grille de 2 colonnes pour ne pas faire une page interminable */
+  .step-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+    align-items: start;
+  }
+
+  .step-gallery .step-image,
+  .step-gallery .step-image:nth-child(even) {
+    width: 100%;
+    max-width: calc(100% - 9px);
+    align-self: start;
+  }
+
+  /* s'il y a une seule image restante, elle occupe toute la ligne */
+  .step-gallery .step-image:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: calc(50% - 9px);
+  }
+
+  .step-gallery .step-image img {
+    margin: 0 auto;
+    max-height: 70vh;
+  }
+
+  .project-end .fin-contenu {
+    padding: 4rem 6% 4.4rem;
+  }
+}
+
+/* tablette paysage : le texte collant garde une largeur confortable */
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .project-content .project-step,
+  .project-content .project-step:nth-of-type(even) {
+    gap: 2.4rem;
+  }
+
+  .project-content .project-step .step-heading {
+    top: 6rem;
+  }
+}
+
+/* en-tête des pages projet : marges identiques à l'accueil entre 541 et 1000 px */
+@media (min-width: 541px) and (max-width: 1000px) {
+  header {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+}
+
+
+/* =========================================================
+   ORDINATEUR : titres des pages projet moins énormes
+   (le texte est dans une colonne étroite à côté des images,
+   les gros titres dépassaient ; ajouté à la fin pour passer en dernier)
+   ========================================================= */
+@media (min-width: 1001px) {
+  .hero h1 { font-size: clamp(4rem, 8vw, 7.5rem) }
+
+  .project-text h2,
+  .step-heading h2,
+  .project-step .step-heading h2 {
+    font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    overflow-wrap: break-word;
+  }
+
+  .project-end h2 { font-size: clamp(2.8rem, 5.5vw, 4.8rem) }
+}
+
+
+/* Vidéo YouTube à la place des images (page Forêts en danger) */
+.step-gallery .step-video {
+    width: 100%;
+    padding: .55rem;
+    background: var(--papier);
+    border: 1px solid rgba(100, 0, 23, .2);
+    box-shadow: 9px 9px 0 var(--rose);
+}
+
+.step-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    background: var(--encre);
+}
+
+@media (max-width: 540px) {
+    .step-gallery .step-video {
+        padding: .4rem;
+        box-shadow: 6px 6px 0 var(--rose);
+    }
+}
