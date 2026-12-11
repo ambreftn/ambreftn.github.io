@@ -83,49 +83,35 @@ if (fenetre) {
   fenetre.addEventListener('click', e => { if (e.target === fenetre) fenetre.close(); });
 }
 
-// Formulaire de contact : envoi via un script Google (Apps Script) qui t'écrit un mail
-const formulaire = document.getElementById('form-contact');
-const popup = document.getElementById('popup');
-const MAIL = 'ambre.fontani@hotmail.com';
-// À REMPLACER : l'URL obtenue en déployant ton script Google (elle finit par /exec)
-const URL_GOOGLE = 'https://script.google.com/macros/s/AKfycbyapFsyCDfoCvBeayEYuNdzzf8VOcQChBLV4XaFOzXo21N30et-J8diCifwdmhI5DQN/exec';
+// Pop-up de contact (remplace la page contact) : s'ouvre depuis tous les liens "#contact"
+const contactPopup = document.getElementById('contact-popup');
+if (contactPopup) {
+  const MAIL = 'ambre.fontani@hotmail.com';
+  const ouvrirContact = () => { if (!contactPopup.open) contactPopup.showModal(); };
 
-function afficher(titre, texte) {
-  document.getElementById('popup-titre').textContent = titre;
-  document.getElementById('popup-texte').textContent = texte;
-  popup.showModal();
-}
-
-if (formulaire) {
-  popup.querySelector('.fermer-popup').addEventListener('click', () => popup.close());
-
-  formulaire.addEventListener('submit', async e => {
+  document.addEventListener('click', e => {
+    const lien = e.target.closest && e.target.closest('a[href$="#contact"]');
+    if (!lien) return;
     e.preventDefault();
-    const donnees = new FormData(formulaire);
-    if (donnees.get('_honey')) return; // anti-spam
+    menu.classList.remove('ouvert');
+    burger.setAttribute('aria-expanded', false);
+    ouvrirContact();
+  });
 
-    const bouton = formulaire.querySelector('button[type=submit]');
-    bouton.disabled = true;
-    bouton.textContent = 'Envoi en cours...';
+  // arrivée depuis une autre page via index.html#contact
+  if (location.hash === '#contact') ouvrirContact();
+  contactPopup.addEventListener('close', () => {
+    if (location.hash === '#contact') history.replaceState(null, '', location.pathname + location.search);
+  });
 
-    try {
-      const corps = new URLSearchParams({
-        nom: donnees.get('nom'),
-        email: donnees.get('email'),
-        sujet: donnees.get('sujet') || '',
-        message: donnees.get('message')
-      });
-      // no-cors : Google ne renvoie pas de réponse lisible, on considère l'envoi réussi si aucune erreur réseau
-      await fetch(URL_GOOGLE, { method: 'POST', mode: 'no-cors', body: corps });
-      afficher('Message envoyé !', 'Merci, j’ai bien reçu ton message. Je te réponds vite.');
-      formulaire.reset();
-    } catch (err) {
-      console.error('Erreur formulaire :', err);
-      afficher('Message non envoyé', 'Un problème est survenu. Écris-moi directement à ' + MAIL + '.');
-    }
+  contactPopup.querySelector('.x').addEventListener('click', () => contactPopup.close());
+  contactPopup.addEventListener('click', e => { if (e.target === contactPopup) contactPopup.close(); });
 
-    bouton.disabled = false;
-    bouton.textContent = 'Envoyer le message';
+  const copier = contactPopup.querySelector('.copier');
+  copier.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(MAIL); copier.textContent = 'Adresse copiée ✓'; }
+    catch (err) { copier.textContent = MAIL; }
+    setTimeout(() => { copier.textContent = 'Copier l’adresse'; }, 2000);
   });
 }
 

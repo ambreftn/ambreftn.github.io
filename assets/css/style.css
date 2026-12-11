@@ -1763,3 +1763,82 @@ footer a {
   /* page contact : "Parlons-en" dans sa colonne */
   .contact-page h2 { font-size: clamp(3rem, 5vw, 5rem) }
 }
+
+
+/* ===== POP-UP CONTACT ===== */
+.contact-popup .contenu {
+  position: relative;
+  padding: 2.2rem 2rem 2rem
+}
+
+.contact-popup .x {
+  position: absolute;
+  top: .8rem;
+  right: .8rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--bordeaux);
+  color: var(--bordeaux);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, color .2s
+}
+
+.contact-popup .x:hover {
+  background: var(--bordeaux);
+  color: var(--papier)
+}
+
+.contact-liens {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  border-top: 2px solid var(--bordeaux)
+}
+
+.contact-liens li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .2rem 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--bordeaux)
+}
+
+.contact-liens span {
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .85rem;
+  color: var(--olive)
+}
+
+.contact-liens a {
+  color: var(--bordeaux);
+  overflow-wrap: anywhere
+}
+
+.contact-popup .btn {
+  margin: 0 .5rem .6rem 0
+}
+
+@media (max-width: 720px) {
+  .contact-popup .contenu {
+    padding: 2rem 1.2rem 1.4rem
+  }
+
+  .contact-popup .btn {
+    display: block;
+    width: 100%;
+    margin: 0 0 .7rem;
+    text-align: center
+  }
+
+  .contact-liens li {
+    flex-direction: column
+  }
+}
