@@ -58,7 +58,7 @@
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="index.html#competences">Compétences</a></li>
                 <li><a href="index.html#projets">Projets</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
                 <li>
                     <a class="cv" href="assets/cv.pdf" target="_blank" rel="noopener">
                         Mon CV
@@ -317,7 +317,7 @@
 
                 <div class="fin-boutons">
                     <a href="index.html#projets" class="back-button">Voir les autres projets</a>
-                    <a href="contact.html" class="back-button vide">Me contacter</a>
+                    <a href="index.html#contact" class="back-button vide">Me contacter</a>
                 </div>
             </div>
 
@@ -330,7 +330,23 @@
 
     <!-- FOOTER -->
 
-    <footer>
+  <!-- POP-UP CONTACT (remplace la page contact) -->
+  <dialog id="contact-popup" class="contact-popup" aria-labelledby="contact-titre">
+    <div class="contenu">
+      <button class="x" type="button" aria-label="Fermer">✕</button>
+      <span class="script">un projet ?</span>
+      <h3 id="contact-titre">Parlons-en</h3>
+      <p>Un projet, une question, une proposition de stage ? Écris-moi, je réponds dès que possible.</p>
+      <ul class="contact-liens">
+        <li><span>Mail</span><a href="mailto:ambre.fontani@hotmail.com">ambre.fontani@hotmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/am.bre_ftnn" target="_blank" rel="noopener">am.bre_ftnn</a></li>
+      </ul>
+      <a class="btn" href="mailto:ambre.fontani@hotmail.com">Écrire un mail</a>
+      <button class="btn vide copier" type="button">Copier l’adresse</button>
+    </div>
+  </dialog>
+
+  <footer>
 
         <div class="wrap">
 
@@ -349,7 +365,7 @@
             <ul>
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="index.html#projets">Projets</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
                 <li>
                     <a href="assets/cv.pdf" target="_blank" rel="noopener">
                         Mon CV

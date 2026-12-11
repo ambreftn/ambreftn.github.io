@@ -5,33 +5,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Référencement Google -->
   <title>Ambre Fontani | Portfolio graphisme et communication</title>
-
   <meta name="description"
-    content="Portfolio d’Ambre Fontani, étudiante en BUT MMI à Saint-Dié-des-Vosges : graphisme, logos, identités visuelles et communication.">
+    content="Portfolio d’Ambre Fontani, étudiante en BUT MMI : graphisme, logos, chartes graphiques et communication visuelle.">
 
-  <meta name="author" content="Ambre Fontani">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/webp" href="./assets/img/favicon.webp?v=3">
 
-  <!-- Polices Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;500;600&family=Pinyon+Script&display=swap"
     rel="stylesheet">
 
-  <!-- CSS -->
   <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!-- JavaScript -->
-  <script>
-    document.documentElement.classList.add("js")
-  </script>
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 
 <body>
@@ -49,7 +36,7 @@
         <li><a href="index.html" aria-current="page">Accueil</a></li>
         <li><a href="index.html#competences">Compétences</a></li>
         <li><a href="index.html#projets">Projets</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
         <li><a class="cv" href="assets/cv.pdf" target="_blank" rel="noopener">Mon CV</a></li>
       </ul>
     </div>
@@ -109,7 +96,7 @@
           <div class="boutons">
             <a class="btn" href="#projets">Voir mes projets</a>
             <a class="btn vide" href="assets/cv.pdf" target="_blank" rel="noopener">Mon CV</a>
-            <a class="btn vide" href="contact.html">Me contacter</a>
+            <a class="btn vide" href="index.html#contact">Me contacter</a>
           </div>
 
           <p class="label">BUT MMI · 3e année · Saint-Dié-des-Vosges</p>
@@ -280,7 +267,7 @@
       <div class="wrap contenu rev">
         <span class="script">un projet ?</span>
         <h2>Parlons-en</h2>
-        <a class="btn" href="contact.html">Écris-moi</a>
+        <a class="btn" href="index.html#contact">Écris-moi</a>
       </div>
     </section>
 
@@ -298,6 +285,22 @@
     </dialog>
   </main>
 
+  <!-- POP-UP CONTACT (remplace la page contact) -->
+  <dialog id="contact-popup" class="contact-popup" aria-labelledby="contact-titre">
+    <div class="contenu">
+      <button class="x" type="button" aria-label="Fermer">✕</button>
+      <span class="script">un projet ?</span>
+      <h3 id="contact-titre">Parlons-en</h3>
+      <p>Un projet, une question, une proposition de stage ? Écris-moi, je réponds dès que possible.</p>
+      <ul class="contact-liens">
+        <li><span>Mail</span><a href="mailto:ambre.fontani@hotmail.com">ambre.fontani@hotmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/am.bre_ftnn" target="_blank" rel="noopener">am.bre_ftnn</a></li>
+      </ul>
+      <a class="btn" href="mailto:ambre.fontani@hotmail.com">Écrire un mail</a>
+      <button class="btn vide copier" type="button">Copier l’adresse</button>
+    </div>
+  </dialog>
+
   <footer>
     <div class="wrap">
       <div>
@@ -308,7 +311,7 @@
       <ul>
         <li><a href="index.html">Accueil</a></li>
         <li><a href="index.html#projets">Projets</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
         <li><a href="assets/cv.pdf" target="_blank" rel="noopener">Mon CV</a></li>
       </ul>
 
