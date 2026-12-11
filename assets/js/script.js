@@ -83,12 +83,12 @@ if (fenetre) {
   fenetre.addEventListener('click', e => { if (e.target === fenetre) fenetre.close(); });
 }
 
-// Envoi du formulaire de contact avec pop-up de confirmation
+// Formulaire de contact : envoi via un script Google (Apps Script) qui t'écrit un mail
 const formulaire = document.getElementById('form-contact');
 const popup = document.getElementById('popup');
 const MAIL = 'ambre.fontani@hotmail.com';
-// À REMPLACER : ta clé gratuite reçue par mail sur https://web3forms.com
-const CLE_WEB3FORMS = 'a7d44d89-ebb0-4df6-b9e1-e5f2f996b028';
+// À REMPLACER : l'URL obtenue en déployant ton script Google (elle finit par /exec)
+const URL_GOOGLE = 'https://script.google.com/macros/s/AKfycbyapFsyCDfoCvBeayEYuNdzzf8VOcQChBLV4XaFOzXo21N30et-J8diCifwdmhI5DQN/exec';
 
 function afficher(titre, texte) {
   document.getElementById('popup-titre').textContent = titre;
@@ -104,41 +104,24 @@ if (formulaire) {
     const donnees = new FormData(formulaire);
     if (donnees.get('_honey')) return; // anti-spam
 
-    const nom = donnees.get('nom');
-    const email = donnees.get('email');
-    const sujet = donnees.get('sujet') || 'Portfolio : message de ' + nom;
-    const message = donnees.get('message');
-
     const bouton = formulaire.querySelector('button[type=submit]');
     bouton.disabled = true;
     bouton.textContent = 'Envoi en cours...';
 
-    // Solution de secours : ouvre la messagerie avec le mail pré-rempli
-    const ouvrirMessagerie = () => {
-      location.href = 'mailto:' + MAIL +
-        '?subject=' + encodeURIComponent(sujet) +
-        '&body=' + encodeURIComponent(message + '\n\n' + nom + ' (' + email + ')');
-    };
-
     try {
-      donnees.set('access_key', CLE_WEB3FORMS);
-      donnees.set('subject', sujet);
-      donnees.set('from_name', 'Portfolio : ' + nom);
-      const rep = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: donnees
+      const corps = new URLSearchParams({
+        nom: donnees.get('nom'),
+        email: donnees.get('email'),
+        sujet: donnees.get('sujet') || '',
+        message: donnees.get('message')
       });
-      const data = await rep.json();
-      if (rep.ok && data.success) {
-        afficher('Message envoyé !', 'Merci, j’ai bien reçu ton message. Je te réponds vite.');
-        formulaire.reset();
-      } else {
-        throw new Error('envoi refusé');
-      }
+      // no-cors : Google ne renvoie pas de réponse lisible, on considère l'envoi réussi si aucune erreur réseau
+      await fetch(URL_GOOGLE, { method: 'POST', mode: 'no-cors', body: corps });
+      afficher('Message envoyé !', 'Merci, j’ai bien reçu ton message. Je te réponds vite.');
+      formulaire.reset();
     } catch (err) {
-      afficher('Ouverture de ta messagerie', 'L’envoi direct n’a pas fonctionné : ton application mail va s’ouvrir avec le message déjà prêt, il te suffit de l’envoyer.');
-      ouvrirMessagerie();
+      console.error('Erreur formulaire :', err);
+      afficher('Message non envoyé', 'Un problème est survenu. Écris-moi directement à ' + MAIL + '.');
     }
 
     bouton.disabled = false;
