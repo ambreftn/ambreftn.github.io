@@ -86,36 +86,59 @@ if (fenetre) {
 // Envoi du formulaire de contact avec pop-up de confirmation
 const formulaire = document.getElementById('form-contact');
 const popup = document.getElementById('popup');
+const MAIL = 'ambre.fontani@hotmail.com';
+
 function afficher(titre, texte) {
   document.getElementById('popup-titre').textContent = titre;
   document.getElementById('popup-texte').textContent = texte;
   popup.showModal();
 }
+
 if (formulaire) {
   popup.querySelector('.fermer-popup').addEventListener('click', () => popup.close());
+
   formulaire.addEventListener('submit', async e => {
     e.preventDefault();
+    const donnees = new FormData(formulaire);
+    if (donnees.get('_honey')) return; // anti-spam
+
+    const nom = donnees.get('nom');
+    const email = donnees.get('email');
+    const sujet = donnees.get('sujet') || 'Portfolio : message de ' + nom;
+    const message = donnees.get('message');
+
     const bouton = formulaire.querySelector('button[type=submit]');
-    bouton.disabled = true; bouton.textContent = 'Envoi en cours...';
+    bouton.disabled = true;
+    bouton.textContent = 'Envoi en cours...';
+
+    // Solution de secours : ouvre la messagerie avec le mail pré-rempli
+    const ouvrirMessagerie = () => {
+      location.href = 'mailto:' + MAIL +
+        '?subject=' + encodeURIComponent(sujet) +
+        '&body=' + encodeURIComponent(message + '\n\n' + nom + ' (' + email + ')');
+    };
+
     try {
-      const donnees = new FormData(formulaire);
-      // Objet du mail reçu : "Portfolio : message de [nom du visiteur]"
-      donnees.set('_subject', 'Portfolio : message de ' + donnees.get('nom'));
-      // À MODIFIER seulement si tu changes d'adresse mail
-      const rep = await fetch('https://formsubmit.co/ajax/ambre.fontani@hotmail.com', {
-        method: 'POST', headers: { Accept: 'application/json' }, body: donnees
+      donnees.set('_subject', sujet);
+      const rep = await fetch('https://formsubmit.co/ajax/' + MAIL, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: donnees
       });
       const data = await rep.json();
       if (rep.ok && String(data.success) === 'true') {
         afficher('Message envoyé !', 'Merci, j’ai bien reçu ton message. Je te réponds vite.');
         formulaire.reset();
       } else {
-        afficher('Message non envoyé', 'Un problème est survenu. Écris-moi directement à ambre.fontani@hotmail.com.');
+        throw new Error('envoi refusé');
       }
     } catch (err) {
-      afficher('Message non envoyé', 'Un problème est survenu. Écris-moi directement à ambre.fontani@hotmail.com.');
+      afficher('Ouverture de ta messagerie', 'L’envoi direct n’a pas fonctionné : ton application mail va s’ouvrir avec le message déjà prêt, il te suffit de l’envoyer.');
+      ouvrirMessagerie();
     }
-    bouton.disabled = false; bouton.textContent = 'Envoyer le message';
+
+    bouton.disabled = false;
+    bouton.textContent = 'Envoyer le message';
   });
 }
 
