@@ -87,6 +87,8 @@ if (fenetre) {
 const formulaire = document.getElementById('form-contact');
 const popup = document.getElementById('popup');
 const MAIL = 'ambre.fontani@hotmail.com';
+// À REMPLACER : ta clé gratuite reçue par mail sur https://web3forms.com
+const CLE_WEB3FORMS = 'a7d44d89-ebb0-4df6-b9e1-e5f2f996b028';
 
 function afficher(titre, texte) {
   document.getElementById('popup-titre').textContent = titre;
@@ -119,14 +121,16 @@ if (formulaire) {
     };
 
     try {
-      donnees.set('_subject', sujet);
-      const rep = await fetch('https://formsubmit.co/ajax/' + MAIL, {
+      donnees.set('access_key', CLE_WEB3FORMS);
+      donnees.set('subject', sujet);
+      donnees.set('from_name', 'Portfolio : ' + nom);
+      const rep = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: donnees
       });
       const data = await rep.json();
-      if (rep.ok && String(data.success) === 'true') {
+      if (rep.ok && data.success) {
         afficher('Message envoyé !', 'Merci, j’ai bien reçu ton message. Je te réponds vite.');
         formulaire.reset();
       } else {
